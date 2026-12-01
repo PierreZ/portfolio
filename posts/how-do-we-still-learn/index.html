@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blueprint">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+  // Set data-theme before first paint (no flash). Persisted choice wins, else follow OS preference.
+  (function () {
+    try {
+      var saved = localStorage.getItem("bp-theme");
+      var dark = saved ? saved === "cyanotype" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "cyanotype" : "blueprint");
+    } catch (e) {}
+  })();
+  </script>
+  <title>If the LLM Writes the Code, How Do We Still Learn? | Pierre Zemb&#x27;s Blog</title>
+  <meta name="description" content="I was afraid that letting LLMs write my code would stop me from learning, and it turned out that I had stopped typing to learn years ago.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <link rel="preload" href="https://pierrezemb.fr/fonts/Roboto-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://pierrezemb.fr/css/main.css">
+  <link rel="stylesheet" id="syntax-light" href="https://pierrezemb.fr/giallo-light.css">
+  <link rel="stylesheet" id="syntax-dark" href="https://pierrezemb.fr/giallo-dark.css" disabled>
+  <link rel="alternate" type="application/atom+xml" title="Pierre Zemb&#x27;s Blog" href="https://pierrezemb.fr/atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="Pierre Zemb&#x27;s Blog" href="https://pierrezemb.fr/rss.xml">
+  
+  <link rel="canonical" href="https://pierrezemb.fr/posts/how-do-we-still-learn/">
+  <meta name="author" content="Pierre Zemb">
+  <meta name="theme-color" content="#15324d">
+  <meta property="og:site_name" content="Pierre Zemb&#x27;s Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pierrezemb.fr/posts/how-do-we-still-learn/">
+  <meta property="og:title" content="If the LLM Writes the Code, How Do We Still Learn?">
+  <meta property="og:description" content="I was afraid that letting LLMs write my code would stop me from learning, and it turned out that I had stopped typing to learn years ago.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@PierreZ">
+  <meta name="twitter:creator" content="@PierreZ">
+  <meta name="twitter:title" content="If the LLM Writes the Code, How Do We Still Learn?">
+  <meta name="twitter:description" content="I was afraid that letting LLMs write my code would stop me from learning, and it turned out that I had stopped typing to learn years ago.">
+  <meta property="og:image" content="https://pierrezemb.fr/images/myself.jpg">
+  <meta name="twitter:image" content="https://pierrezemb.fr/images/myself.jpg">
+  <meta property="article:published_time" content="2026-12-01T00:00:00+00:00">
+  <meta property="article:tag" content="llm">
+  <meta property="article:tag" content="software-engineering">
+  <meta property="article:tag" content="personal"><script defer src="https://plausible.io/js/pa-YUTyBK3EWpBoZR4gYgoZp.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="https://pierrezemb.fr/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://pierrezemb.fr/favicon-16x16.png">
+  <link rel="icon" href="https://pierrezemb.fr/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="https://pierrezemb.fr/apple-touch-icon.png">
+  <link rel="manifest" href="https://pierrezemb.fr/site.webmanifest">
+
+  
+<link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/PierreZ/pierrezemb.fr/7856b2b73b3e02c88601ba0545d15d74d4300137/content/posts/2026/how-do-we-still-learn.md">
+
+
+  <script>
+  // Sync the syntax-highlight stylesheet to the data-theme set above (can't run
+  // earlier: needs the #syntax-light / #syntax-dark <link> elements to exist).
+  (function () {
+    var dark = document.documentElement.getAttribute("data-theme") === "cyanotype";
+    var l = document.getElementById("syntax-light");
+    var d = document.getElementById("syntax-dark");
+    if (l) l.disabled = dark;
+    if (d) d.disabled = !dark;
+  })();
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a><div class="sheet">
+  <header class="topnav">
+  <a class="logo" href="https://pierrezemb.fr">Pierre Zemb</a>
+  <nav aria-label="main">
+      <a href="https://pierrezemb.fr/">Home</a>
+      <a href="https://pierrezemb.fr/posts/">Blog</a>
+      <a href="https://pierrezemb.fr/tags/">Tags</a>
+      <a href="https://pierrezemb.fr/talks/">Talks</a>
+      <a href="https://pierrezemb.fr/podcasts/">Podcasts</a>
+      <a href="https://pierrezemb.fr/contact/">Contact</a>
+  </nav>
+  <div class="nav-search" role="search"><input type="search" id="search" placeholder="search…" autocomplete="off" aria-label="search posts" aria-controls="search-results" aria-expanded="false"><div class="search-results" id="search-results"></div><p id="search-status" class="sr-only" aria-live="polite"></p></div>
+  <button class="flip" id="flipbtn" type="button">⊕ dark</button>
+</header>
+
+  <div class="console">
+  <div class="log" aria-hidden="true">
+    <div class="ln" id="console-cmd"><span class="sig">root@pierrezemb.fr</span>:<span class="path">~&#x2F;blog</span>$ <span id="read-cmd" data-target="posts&#x2F;how-do-we-still-learn">./read --quorum posts&#x2F;how-do-we-still-learn</span></div>
+    <div class="ln out"><span id="console-out"><span class="ok">✓</span> quorum 2/3 · served by <span class="rc-node">node-0</span></span><span class="cursor"></span></div>
+  </div>
+  <button class="readmode" id="readbtn" type="button" title="switch to single read (R=1)">read: quorum</button>
+  <div class="cluster-cell">
+    <svg class="cluster" width="58" height="40" viewBox="0 0 58 40" aria-label="cluster of 3 replicas">
+  <line class="link" x1="29" y1="8" x2="12" y2="32"/>
+  <line class="link" x1="29" y1="8" x2="46" y2="32"/>
+  <line class="link" x1="12" y1="32" x2="46" y2="32"/>
+  <circle class="node n0" cx="29" cy="8" r="5"/>
+  <circle class="node n1" cx="12" cy="32" r="4"/>
+  <circle class="node n2" cx="46" cy="32" r="4"/>
+</svg>
+
+  </div>
+</div>
+
+
+  <main id="main">
+    <article class="article">
+  <div class="crumbs">
+    <span class="sig">~</span> / <a href="https://pierrezemb.fr/posts/">blog</a> / how-do-we-still-learn
+  </div>
+
+  <h1 class="title">If the LLM Writes the Code, How Do We Still Learn?</h1>
+  <div class="meta-row"><span class="m"><b>2026-12-01</b></span>
+    <span class="m">read: <b>~9 min</b></span>
+    <span class="m"><a href="https://raw.githubusercontent.com/PierreZ/pierrezemb.fr/7856b2b73b3e02c88601ba0545d15d74d4300137/content/posts/2026/how-do-we-still-learn.md">markdown</a></span>
+    <span class="m tags">tags: <a href="https://pierrezemb.fr/tags/llm/">#llm</a> <a href="https://pierrezemb.fr/tags/software-engineering/">#software-engineering</a> <a href="https://pierrezemb.fr/tags/personal/">#personal</a></span>
+  </div>
+  <nav class="toc" aria-label="table of contents">
+    <div class="h">index of sections</div>
+    
+<ol>
+  <li>
+    <span class="n">1</span><a href="https://pierrezemb.fr/posts/how-do-we-still-learn/#i-stopped-typing-to-learn-a-long-time-ago">I stopped typing to learn a long time ago</a>
+  </li>
+  <li>
+    <span class="n">2</span><a href="https://pierrezemb.fr/posts/how-do-we-still-learn/#we-already-trust-abstractions">We already trust abstractions</a>
+  </li>
+  <li>
+    <span class="n">3</span><a href="https://pierrezemb.fr/posts/how-do-we-still-learn/#the-leaks-are-the-learning-opportunities">The leaks are the learning opportunities</a>
+  </li>
+  <li>
+    <span class="n">4</span><a href="https://pierrezemb.fr/posts/how-do-we-still-learn/#owning-the-abstractions">Owning the abstractions</a>
+  </li>
+  <li>
+    <span class="n">5</span><a href="https://pierrezemb.fr/posts/how-do-we-still-learn/#trust-needs-proof">Trust needs proof</a>
+  </li>
+  <li>
+    <span class="n">6</span><a href="https://pierrezemb.fr/posts/how-do-we-still-learn/#juniors-learn-faster-now">Juniors learn faster now</a>
+  </li>
+</ol>
+
+  </nav>
+
+  <div class="prose">
+    <p>As you may have guessed from <a href="/tags/llm/">previous blog posts</a>, I'm having a lot of fun in this <a rel="external" href="https://brooker.co.za/blog/2026/03/20/ic-leadership.html">new age of software engineering</a>. But I see colleagues and friends struggling with LLMs, and one of their fears used to be mine: <strong>if the LLM writes the code, how do we still learn?</strong></p>
+<h2 id="i-stopped-typing-to-learn-a-long-time-ago">I stopped typing to learn a long time ago<a class="zola-anchor" href="#i-stopped-typing-to-learn-a-long-time-ago" aria-hidden="true" tabindex="-1">#</a>
+</h2>
+<p>I discovered coding late, when I started engineering school. I learned C, and spent countless nights building my coding skills from the ground up. Then I started working, and at some point, implementing things alone and from scratch stopped being how I learned. When you start from scratch, you are alone with your own biases, and you make the simple mistakes everyone made before you. So I started to <strong>read code that works</strong> instead. It began when I was on call, because some software kept paging me while other software never did, and I wanted to understand the difference. Most of my <a href="/tags/diving-into/">"Diving into" posts</a> started that way, like <a href="/posts/diving-into-etcd-linearizable/">etcd's linearizable reads</a> and <a href="/posts/diving-into-hbase-memstore/">HBase's MemStore</a>.</p>
+<p>And <strong>reading is exactly what LLMs made cheap</strong>. For years, I was blocked by large codebases written in languages I had not mastered. Nowadays, I can ask questions about any codebase, in any language, which is how I read FoundationDB's C++ internals before writing <a rel="external" href="https://github.com/PierreZ/moonpool">moonpool</a>. Reading academic papers was another struggle, because absorbing a design took me a lot of time. Now I can turn a paper into a visualization I can step through and break, as I did with Lamport's Paxos papers, starting from <a rel="external" href="https://lamport.azurewebsites.net/pubs/paxos-simple.pdf">Paxos Made Simple</a>. A concept is always easier to understand when I can see it move.</p>
+<p>Reading all that code never meant learning it by heart. Nobody remembers each line, we remember the structure, the happy path, the error path, the shape of the code. Writing is not learning by heart either. If you ask someone to explain code they wrote a few months ago, they walk to the whiteboard and draw boundaries, messages, and what each part guarantees, because the line-by-line detail is gone and <strong>only the guarantees stay</strong>. That is true no matter who typed the code.</p>
+<h2 id="we-already-trust-abstractions">We already trust abstractions<a class="zola-anchor" href="#we-already-trust-abstractions" aria-hidden="true" tabindex="-1">#</a>
+</h2>
+<p>The boundaries and guarantees we draw on the whiteboard are what we call an <strong>abstraction</strong>, a set of interactions you know, with guarantees you can state. Delivering software has always meant building them.</p>
+<p>We also trust abstractions we have never opened. Have you read your whole stack, from your compiler to the Linux kernel and all your dependencies? I bet not. SREs have always worked this way, and I operated HBase and Hadoop for years without having written them, learning them from the outside through metrics, probes and incidents, because some systems are too complex for anyone to keep the full map in their head. Code written by an LLM is just one more layer I did not write, so the real question is how far I can trust it.</p>
+<h2 id="the-leaks-are-the-learning-opportunities">The leaks are the learning opportunities<a class="zola-anchor" href="#the-leaks-are-the-learning-opportunities" aria-hidden="true" tabindex="-1">#</a>
+</h2>
+<p>No abstraction can be trusted forever, and Joel Spolsky explained why in 2002 in <a rel="external" href="https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/">the Law of Leaky Abstractions</a>: "All non-trivial abstractions, to some degree, are leaky." Sooner or later, a detail from underneath shows through, and you have to understand what the abstraction was hiding from you. Leaks come in many forms:</p>
+<ul>
+<li>a fast query that gets slower and slower,</li>
+<li>a cache that serves stale data after an update,</li>
+<li>memory you never have to free, until the garbage collector pauses everything,</li>
+<li>a network call that looks like a function call, until it hangs for 15 minutes,</li>
+<li>an <code>fsync</code> that looks safe to retry after an error, until the retry reports success after the kernel dropped your dirty pages, as PostgreSQL found with <a rel="external" href="https://wiki.postgresql.org/wiki/Fsync_Errors">fsyncgate</a> in 2018,</li>
+<li>a retry that looks safe, until it hits an operation that is not idempotent and charges your customer twice,</li>
+<li>retries that keep the system overloaded long after the trigger is gone, one of the <a rel="external" href="https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf">metastable failures</a> described at HotOS 2021.</li>
+</ul>
+<p>A <strong>leak</strong> is the moment the abstraction forces you to open it, and it tells you where to start looking. You don't study the whole engine, only the part that broke a guarantee. Every item above is <strong>a learning opportunity</strong> for whoever is there to see it. Do we need to write the code to be the ones who see it? No, but we need to be <strong>close to production and accountable</strong> for the abstractions we maintain. This is one of the main reasons I am still part of the on-call rotation: I see the leaks and the software issues first-hand, which helps me build better software.</p>
+<h2 id="owning-the-abstractions">Owning the abstractions<a class="zola-anchor" href="#owning-the-abstractions" aria-hidden="true" tabindex="-1">#</a>
+</h2>
+<p>If being close to production matters more than typing the code, what is left for us when the LLM writes most of it? <a rel="external" href="https://x.com/copyconstruct/status/2123943098527174884">Cindy Sridharan wrote a list</a> that matches how I see the job today:</p>
+<ul>
+<li>understand the fundamentals,</li>
+<li>run experiments to prove the shortcomings in existing designs,</li>
+<li>analyze alternative designs and tradeoffs quantitatively,</li>
+<li>run continuous verification loops to categorically prove/disprove your implementation,</li>
+<li>communicate about all of this clearly.</li>
+</ul>
+<p>Behind this list, someone has to decide what the abstraction guarantees, check that the implementation respects those guarantees, and get paged when it does not. That is our job, and it is where the learning happens, because we are the ones who have to understand and fix every leak. Keeping the system small is our job too, because as Bryan Cantrill points out, <a rel="external" href="https://bcantrill.dtrace.org/2026/04/12/the-peril-of-laziness-lost/">LLMs lack the virtue of laziness</a>: work costs them nothing, so left unchecked they make systems larger, not better.</p>
+<p>We are also the ones who design abstractions that are useful, hide complexity and behave correctly under failures. I love reading the examples of an abstraction because they show a lot about its design. Design matters even more with agents, because as Lauren Tan explains in <a rel="external" href="https://www.youtube.com/watch?v=O_zcc6Xl12g">All Code Is Slop (Except Mine)</a>, agents copy a workaround in your code as the established pattern, so Lauren Tan's team turns every agent correction into a lint rule or an API change.</p>
+<h2 id="trust-needs-proof">Trust needs proof<a class="zola-anchor" href="#trust-needs-proof" aria-hidden="true" tabindex="-1">#</a>
+</h2>
+<p>Designing abstractions that behave correctly under failures is only half of the design work, and the other half, the most important one for me, is to <strong>provide proof</strong> that they do. By proof I mean something anyone can run or read again without taking my word for it.</p>
+<p>Two items on Cindy Sridharan's list are about verification, and I think everyone should now use testing strategies designed to find <strong>unknown unknowns</strong>, <a href="/posts/llms-for-engineering/#simulation-feedback-for-distributed-systems">the bugs you cannot write a test for</a>. <a rel="external" href="https://antithesis.com/resources/property_based_testing/">Property-based testing</a>, <a href="/posts/diving-into-coverage-guided-fuzzing/">fuzzing</a>, <a href="/posts/simulation-driven-development/">deterministic simulation</a> and model checking all search for the inputs, the interleavings or the failures that break what the abstraction guarantees. <a rel="external" href="https://mutants.rs/">Mutation testing</a> then checks that your tests would notice a broken implementation. These strategies are why I can trust code I did not write. They let us find leaks before they reach production, and they give the LLM the feedback it needs, because, as Marc Brooker argues, <a rel="external" href="https://brooker.co.za/blog/2026/05/18/whats-easy-whats-hard.html">accurate feedback sets the limit of what agents can do</a>.</p>
+<p>Lauren Tan's team made the same choice, and their code review "has now really shrunk into looking at verification artifacts", from screenshots to TLA+ models and Lean proofs. These techniques are not new, they used to be too expensive until agents cut the cost down, and the talk calls this "a golden age of software testing and verification".</p>
+<p>Proof also makes delegation safe. Would you rather spend your days writing glue code or learning? Delegate the glue to the LLM, and spend the days you get back on the abstractions you own: their guarantees, their failure modes and their tests.</p>
+<h2 id="juniors-learn-faster-now">Juniors learn faster now<a class="zola-anchor" href="#juniors-learn-faster-now" aria-hidden="true" tabindex="-1">#</a>
+</h2>
+<p>The fear of not learning is even stronger for engineers who are just starting out, and Spolsky already answered it in 2002, writing about the code-generation tools of that time: abstractions "save us time working, but they don't save us time learning". LLMs don't change that, but they change how fast a junior can <a href="/posts/simulation-driven-development/#benefits-for-developer-education">run into the leaks</a> that took me years of on-call to find. If you are starting out, get close to production early by owning projects and carrying a pager, as <a rel="external" href="https://brooker.co.za/blog/2026/03/25/ic-junior.html">Marc Brooker advises juniors</a>. Use the LLM as a tutor for the fundamentals, and learn the testing strategies above, which Dominik Tornow puts at the center of <a rel="external" href="https://x.com/DominikTornow/status/2127054987511337088">his career advice for 2027</a>. Code is now cheap enough to prototype a design and watch it under load or failure, so you can try three designs in an afternoon. A wrong design used to cost me nights of C before I saw it break.</p>
+<p>And keep building things, because with LLMs we spend more of our days as the architect who designs the house than as the mason who puts up the walls, and designing is a skill you only improve by practicing it.</p>
+<hr />
+<p>Feel free to reach out with any questions or to share your experiences with learning in the LLM era. You can find me on <a rel="external" href="https://twitter.com/PierreZ">Twitter</a>, <a rel="external" href="https://bsky.app/profile/pierrezemb.fr">Bluesky</a> or through my <a rel="external" href="https://pierrezemb.fr">website</a>.</p>
+
+  </div>
+  <nav class="pn" aria-label="previous and next posts">
+    <a class="pn-item pn-prev" href="https://pierrezemb.fr/posts/notes-about-cell-based-architecture/"><span class="pn-lbl">&larr; prev</span><span class="pn-ttl">Notes about cell-based architecture</span></a>
+    <span class="pn-item pn-empty"></span>
+  </nav>
+</article>
+
+  </main>
+
+  <footer class="foot">
+  <div class="cell">
+    <span class="label">revision history</span>
+    © 2026 Pierre Zemb · last rev. 2026-12-01
+  </div>
+  <div class="cell">
+    <span class="label">contact</span>
+    <div class="links"><a href="https://github.com/PierreZ" rel="me noopener" target="_blank">github</a><a href="https://x.com/PierreZ" rel="me noopener" target="_blank">twitter</a><a href="https://bsky.app/profile/pierrezemb.fr" rel="me noopener" target="_blank">bluesky</a><a href="https://www.linkedin.com/in/%F0%9F%91%A8%F0%9F%8F%BB%E2%80%8D%F0%9F%92%BB-pierre-zemb-8004125b/" rel="me noopener" target="_blank">linkedin</a><a href="https://fosstodon.org/@PierreZ" rel="me noopener" target="_blank">mastodon</a><a href="https://pierrezemb.fr/rss.xml">rss</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script src="https://pierrezemb.fr/js/theme-toggle.js" defer></script>
+<script id="read-ctl" src="https://pierrezemb.fr/js/read.js" data-default-mode="quorum" data-enabled="true" defer></script>
+<script id="mermaid-init" src="https://pierrezemb.fr/js/mermaid-init.js" data-src="https://pierrezemb.fr/js/mermaid.min.js" defer></script>
+
+<script src="https://pierrezemb.fr/js/search.js" defer data-elasticlunr="https://pierrezemb.fr/js/elasticlunr.min.js" data-index="https://pierrezemb.fr/search_index.en.js" id="search-ctl"></script>
+
+
+</body>
+</html>

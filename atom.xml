@@ -5,8 +5,77 @@
     <link rel="self" type="application/atom+xml" href="https://pierrezemb.fr/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://pierrezemb.fr"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-10-27T00:00:00+00:00</updated>
+    <updated>2026-12-01T00:00:00+00:00</updated>
     <id>https://pierrezemb.fr/atom.xml</id>
+    <entry xml:lang="en">
+        <title>If the LLM Writes the Code, How Do We Still Learn?</title>
+        <published>2026-12-01T00:00:00+00:00</published>
+        <updated>2026-12-01T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Pierre Zemb
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://pierrezemb.fr/posts/how-do-we-still-learn/"/>
+        <id>https://pierrezemb.fr/posts/how-do-we-still-learn/</id>
+        <category term="llm" scheme="https://pierrezemb.fr/tags/" label="llm"/>
+        <category term="software-engineering" scheme="https://pierrezemb.fr/tags/" label="software-engineering"/>
+        <category term="personal" scheme="https://pierrezemb.fr/tags/" label="personal"/>
+        
+        <content type="html" xml:base="https://pierrezemb.fr/posts/how-do-we-still-learn/">&lt;p&gt;As you may have guessed from &lt;a href=&quot;https:&#x2F;&#x2F;pierrezemb.fr&#x2F;tags&#x2F;llm&#x2F;&quot;&gt;previous blog posts&lt;&#x2F;a&gt;, I&#x27;m having a lot of fun in this &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;brooker.co.za&#x2F;blog&#x2F;2026&#x2F;03&#x2F;20&#x2F;ic-leadership.html&quot;&gt;new age of software engineering&lt;&#x2F;a&gt;. But I see colleagues and friends struggling with LLMs, and one of their fears used to be mine: &lt;strong&gt;if the LLM writes the code, how do we still learn?&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;i-stopped-typing-to-learn-a-long-time-ago&quot;&gt;I stopped typing to learn a long time ago&lt;a class=&quot;zola-anchor&quot; href=&quot;#i-stopped-typing-to-learn-a-long-time-ago&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;I discovered coding late, when I started engineering school. I learned C, and spent countless nights building my coding skills from the ground up. Then I started working, and at some point, implementing things alone and from scratch stopped being how I learned. When you start from scratch, you are alone with your own biases, and you make the simple mistakes everyone made before you. So I started to &lt;strong&gt;read code that works&lt;&#x2F;strong&gt; instead. It began when I was on call, because some software kept paging me while other software never did, and I wanted to understand the difference. Most of my &lt;a href=&quot;https:&#x2F;&#x2F;pierrezemb.fr&#x2F;tags&#x2F;diving-into&#x2F;&quot;&gt;&quot;Diving into&quot; posts&lt;&#x2F;a&gt; started that way, like &lt;a href=&quot;https:&#x2F;&#x2F;pierrezemb.fr&#x2F;posts&#x2F;diving-into-etcd-linearizable&#x2F;&quot;&gt;etcd&#x27;s linearizable reads&lt;&#x2F;a&gt; and &lt;a href=&quot;https:&#x2F;&#x2F;pierrezemb.fr&#x2F;posts&#x2F;diving-into-hbase-memstore&#x2F;&quot;&gt;HBase&#x27;s MemStore&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;And &lt;strong&gt;reading is exactly what LLMs made cheap&lt;&#x2F;strong&gt;. For years, I was blocked by large codebases written in languages I had not mastered. Nowadays, I can ask questions about any codebase, in any language, which is how I read FoundationDB&#x27;s C++ internals before writing &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PierreZ&#x2F;moonpool&quot;&gt;moonpool&lt;&#x2F;a&gt;. Reading academic papers was another struggle, because absorbing a design took me a lot of time. Now I can turn a paper into a visualization I can step through and break, as I did with Lamport&#x27;s Paxos papers, starting from &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;lamport.azurewebsites.net&#x2F;pubs&#x2F;paxos-simple.pdf&quot;&gt;Paxos Made Simple&lt;&#x2F;a&gt;. A concept is always easier to understand when I can see it move.&lt;&#x2F;p&gt;
+&lt;p&gt;Reading all that code never meant learning it by heart. Nobody remembers each line, we remember the structure, the happy path, the error path, the shape of the code. Writing is not learning by heart either. If you ask someone to explain code they wrote a few months ago, they walk to the whiteboard and draw boundaries, messages, and what each part guarantees, because the line-by-line detail is gone and &lt;strong&gt;only the guarantees stay&lt;&#x2F;strong&gt;. That is true no matter who typed the code.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;we-already-trust-abstractions&quot;&gt;We already trust abstractions&lt;a class=&quot;zola-anchor&quot; href=&quot;#we-already-trust-abstractions&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;The boundaries and guarantees we draw on the whiteboard are what we call an &lt;strong&gt;abstraction&lt;&#x2F;strong&gt;, a set of interactions you know, with guarantees you can state. Delivering software has always meant building them.&lt;&#x2F;p&gt;
+&lt;p&gt;We also trust abstractions we have never opened. Have you read your whole stack, from your compiler to the Linux kernel and all your dependencies? I bet not. SREs have always worked this way, and I operated HBase and Hadoop for years without having written them, learning them from the outside through metrics, probes and incidents, because some systems are too complex for anyone to keep the full map in their head. Code written by an LLM is just one more layer I did not write, so the real question is how far I can trust it.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-leaks-are-the-learning-opportunities&quot;&gt;The leaks are the learning opportunities&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-leaks-are-the-learning-opportunities&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;No abstraction can be trusted forever, and Joel Spolsky explained why in 2002 in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;www.joelonsoftware.com&#x2F;2002&#x2F;11&#x2F;11&#x2F;the-law-of-leaky-abstractions&#x2F;&quot;&gt;the Law of Leaky Abstractions&lt;&#x2F;a&gt;: &quot;All non-trivial abstractions, to some degree, are leaky.&quot; Sooner or later, a detail from underneath shows through, and you have to understand what the abstraction was hiding from you. Leaks come in many forms:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;a fast query that gets slower and slower,&lt;&#x2F;li&gt;
+&lt;li&gt;a cache that serves stale data after an update,&lt;&#x2F;li&gt;
+&lt;li&gt;memory you never have to free, until the garbage collector pauses everything,&lt;&#x2F;li&gt;
+&lt;li&gt;a network call that looks like a function call, until it hangs for 15 minutes,&lt;&#x2F;li&gt;
+&lt;li&gt;an &lt;code&gt;fsync&lt;&#x2F;code&gt; that looks safe to retry after an error, until the retry reports success after the kernel dropped your dirty pages, as PostgreSQL found with &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;wiki.postgresql.org&#x2F;wiki&#x2F;Fsync_Errors&quot;&gt;fsyncgate&lt;&#x2F;a&gt; in 2018,&lt;&#x2F;li&gt;
+&lt;li&gt;a retry that looks safe, until it hits an operation that is not idempotent and charges your customer twice,&lt;&#x2F;li&gt;
+&lt;li&gt;retries that keep the system overloaded long after the trigger is gone, one of the &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;sigops.org&#x2F;s&#x2F;conferences&#x2F;hotos&#x2F;2021&#x2F;papers&#x2F;hotos21-s11-bronson.pdf&quot;&gt;metastable failures&lt;&#x2F;a&gt; described at HotOS 2021.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;A &lt;strong&gt;leak&lt;&#x2F;strong&gt; is the moment the abstraction forces you to open it, and it tells you where to start looking. You don&#x27;t study the whole engine, only the part that broke a guarantee. Every item above is &lt;strong&gt;a learning opportunity&lt;&#x2F;strong&gt; for whoever is there to see it. Do we need to write the code to be the ones who see it? No, but we need to be &lt;strong&gt;close to production and accountable&lt;&#x2F;strong&gt; for the abstractions we maintain. This is one of the main reasons I am still part of the on-call rotation: I see the leaks and the software issues first-hand, which helps me build better software.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;owning-the-abstractions&quot;&gt;Owning the abstractions&lt;a class=&quot;zola-anchor&quot; href=&quot;#owning-the-abstractions&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;If being close to production matters more than typing the code, what is left for us when the LLM writes most of it? &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;x.com&#x2F;copyconstruct&#x2F;status&#x2F;2123943098527174884&quot;&gt;Cindy Sridharan wrote a list&lt;&#x2F;a&gt; that matches how I see the job today:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;understand the fundamentals,&lt;&#x2F;li&gt;
+&lt;li&gt;run experiments to prove the shortcomings in existing designs,&lt;&#x2F;li&gt;
+&lt;li&gt;analyze alternative designs and tradeoffs quantitatively,&lt;&#x2F;li&gt;
+&lt;li&gt;run continuous verification loops to categorically prove&#x2F;disprove your implementation,&lt;&#x2F;li&gt;
+&lt;li&gt;communicate about all of this clearly.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;Behind this list, someone has to decide what the abstraction guarantees, check that the implementation respects those guarantees, and get paged when it does not. That is our job, and it is where the learning happens, because we are the ones who have to understand and fix every leak. Keeping the system small is our job too, because as Bryan Cantrill points out, &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;bcantrill.dtrace.org&#x2F;2026&#x2F;04&#x2F;12&#x2F;the-peril-of-laziness-lost&#x2F;&quot;&gt;LLMs lack the virtue of laziness&lt;&#x2F;a&gt;: work costs them nothing, so left unchecked they make systems larger, not better.&lt;&#x2F;p&gt;
+&lt;p&gt;We are also the ones who design abstractions that are useful, hide complexity and behave correctly under failures. I love reading the examples of an abstraction because they show a lot about its design. Design matters even more with agents, because as Lauren Tan explains in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=O_zcc6Xl12g&quot;&gt;All Code Is Slop (Except Mine)&lt;&#x2F;a&gt;, agents copy a workaround in your code as the established pattern, so Lauren Tan&#x27;s team turns every agent correction into a lint rule or an API change.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;trust-needs-proof&quot;&gt;Trust needs proof&lt;a class=&quot;zola-anchor&quot; href=&quot;#trust-needs-proof&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;Designing abstractions that behave correctly under failures is only half of the design work, and the other half, the most important one for me, is to &lt;strong&gt;provide proof&lt;&#x2F;strong&gt; that they do. By proof I mean something anyone can run or read again without taking my word for it.&lt;&#x2F;p&gt;
+&lt;p&gt;Two items on Cindy Sridharan&#x27;s list are about verification, and I think everyone should now use testing strategies designed to find &lt;strong&gt;unknown unknowns&lt;&#x2F;strong&gt;, &lt;a href=&quot;https:&#x2F;&#x2F;pierrezemb.fr&#x2F;posts&#x2F;llms-for-engineering&#x2F;#simulation-feedback-for-distributed-systems&quot;&gt;the bugs you cannot write a test for&lt;&#x2F;a&gt;. &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;antithesis.com&#x2F;resources&#x2F;property_based_testing&#x2F;&quot;&gt;Property-based testing&lt;&#x2F;a&gt;, &lt;a href=&quot;https:&#x2F;&#x2F;pierrezemb.fr&#x2F;posts&#x2F;diving-into-coverage-guided-fuzzing&#x2F;&quot;&gt;fuzzing&lt;&#x2F;a&gt;, &lt;a href=&quot;https:&#x2F;&#x2F;pierrezemb.fr&#x2F;posts&#x2F;simulation-driven-development&#x2F;&quot;&gt;deterministic simulation&lt;&#x2F;a&gt; and model checking all search for the inputs, the interleavings or the failures that break what the abstraction guarantees. &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;mutants.rs&#x2F;&quot;&gt;Mutation testing&lt;&#x2F;a&gt; then checks that your tests would notice a broken implementation. These strategies are why I can trust code I did not write. They let us find leaks before they reach production, and they give the LLM the feedback it needs, because, as Marc Brooker argues, &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;brooker.co.za&#x2F;blog&#x2F;2026&#x2F;05&#x2F;18&#x2F;whats-easy-whats-hard.html&quot;&gt;accurate feedback sets the limit of what agents can do&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;Lauren Tan&#x27;s team made the same choice, and their code review &quot;has now really shrunk into looking at verification artifacts&quot;, from screenshots to TLA+ models and Lean proofs. These techniques are not new, they used to be too expensive until agents cut the cost down, and the talk calls this &quot;a golden age of software testing and verification&quot;.&lt;&#x2F;p&gt;
+&lt;p&gt;Proof also makes delegation safe. Would you rather spend your days writing glue code or learning? Delegate the glue to the LLM, and spend the days you get back on the abstractions you own: their guarantees, their failure modes and their tests.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;juniors-learn-faster-now&quot;&gt;Juniors learn faster now&lt;a class=&quot;zola-anchor&quot; href=&quot;#juniors-learn-faster-now&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;The fear of not learning is even stronger for engineers who are just starting out, and Spolsky already answered it in 2002, writing about the code-generation tools of that time: abstractions &quot;save us time working, but they don&#x27;t save us time learning&quot;. LLMs don&#x27;t change that, but they change how fast a junior can &lt;a href=&quot;https:&#x2F;&#x2F;pierrezemb.fr&#x2F;posts&#x2F;simulation-driven-development&#x2F;#benefits-for-developer-education&quot;&gt;run into the leaks&lt;&#x2F;a&gt; that took me years of on-call to find. If you are starting out, get close to production early by owning projects and carrying a pager, as &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;brooker.co.za&#x2F;blog&#x2F;2026&#x2F;03&#x2F;25&#x2F;ic-junior.html&quot;&gt;Marc Brooker advises juniors&lt;&#x2F;a&gt;. Use the LLM as a tutor for the fundamentals, and learn the testing strategies above, which Dominik Tornow puts at the center of &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;x.com&#x2F;DominikTornow&#x2F;status&#x2F;2127054987511337088&quot;&gt;his career advice for 2027&lt;&#x2F;a&gt;. Code is now cheap enough to prototype a design and watch it under load or failure, so you can try three designs in an afternoon. A wrong design used to cost me nights of C before I saw it break.&lt;&#x2F;p&gt;
+&lt;p&gt;And keep building things, because with LLMs we spend more of our days as the architect who designs the house than as the mason who puts up the walls, and designing is a skill you only improve by practicing it.&lt;&#x2F;p&gt;
+&lt;hr &#x2F;&gt;
+&lt;p&gt;Feel free to reach out with any questions or to share your experiences with learning in the LLM era. You can find me on &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;twitter.com&#x2F;PierreZ&quot;&gt;Twitter&lt;&#x2F;a&gt;, &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;bsky.app&#x2F;profile&#x2F;pierrezemb.fr&quot;&gt;Bluesky&lt;&#x2F;a&gt; or through my &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;pierrezemb.fr&quot;&gt;website&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>Notes about cell-based architecture</title>
         <published>2026-10-27T00:00:00+00:00</published>
@@ -2355,49 +2424,6 @@ flowchart TD
 &lt;p&gt;The tools exist. The techniques are proven. &lt;strong&gt;Testing must evolve from prevention to discovery.&lt;&#x2F;strong&gt; The future isn&#x27;t about writing better test cases but about building systems that actively reveal their own bugs.&lt;&#x2F;p&gt;
 &lt;hr &#x2F;&gt;
 &lt;p&gt;Feel free to reach out with any questions or to share your experiences with deterministic testing. You can find me on &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;twitter.com&#x2F;PierreZ&quot;&gt;Twitter&lt;&#x2F;a&gt;, &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;bsky.app&#x2F;profile&#x2F;pierrezemb.fr&quot;&gt;Bluesky&lt;&#x2F;a&gt; or through my &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;pierrezemb.fr&quot;&gt;website&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
-</content>
-        
-    </entry>
-    <entry xml:lang="en">
-        <title>Shipped vs. Operated, or How Many Bash Scripts Does It Take?</title>
-        <published>2025-08-18T00:00:00+00:00</published>
-        <updated>2025-08-18T00:00:00+00:00</updated>
-        
-        <author>
-          <name>
-            
-              Pierre Zemb
-            
-          </name>
-        </author>
-        
-        <link rel="alternate" type="text/html" href="https://pierrezemb.fr/posts/shipped-vs-operated/"/>
-        <id>https://pierrezemb.fr/posts/shipped-vs-operated/</id>
-        <category term="distributed-systems" scheme="https://pierrezemb.fr/tags/" label="distributed-systems"/>
-        <category term="operation" scheme="https://pierrezemb.fr/tags/" label="operation"/>
-        
-        <content type="html" xml:base="https://pierrezemb.fr/posts/shipped-vs-operated/">&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Summary:&lt;&#x2F;strong&gt; The difference between shipped and operated software is the difference between something you can run and forget, and something that demands ongoing, hands-on care. Choosing the former protects your team’s focus and sanity.&lt;&#x2F;p&gt;
-&lt;&#x2F;blockquote&gt;
-&lt;h2 id=&quot;the-shipped-vs-operated-spectrum&quot;&gt;The Shipped vs. Operated Spectrum&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-shipped-vs-operated-spectrum&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;&#x2F;a&gt;
-&lt;&#x2F;h2&gt;
-&lt;p&gt;Some technologies arrive as complete systems: you deploy them, give them minimal care, and they quietly do their job. Others arrive like complex machines: powerful, but demanding regular attention and maintenance. That’s the difference between &lt;em&gt;shipped&lt;&#x2F;em&gt; and &lt;em&gt;operated&lt;&#x2F;em&gt;.&lt;&#x2F;p&gt;
-&lt;p&gt;The distinction isn’t just about features; it’s about the level of operational effort the system will demand over its lifetime. &lt;strong&gt;Operated&lt;&#x2F;strong&gt; technologies require continuous human care to stay healthy. They age, drift, and accumulate operational quirks. They often have sharp edges you only discover at 2 a.m., and when something goes wrong, you need people who already know the failure modes by heart. Think of a self-managed &lt;strong&gt;HBase&lt;&#x2F;strong&gt; or a ZooKeeper ensemble that you &lt;em&gt;really&lt;&#x2F;em&gt; hope never splits brain.&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;strong&gt;Shipped&lt;&#x2F;strong&gt; technologies are built to reduce that constant overhead. They can still fail, but they tend to fail in ways that are predictable, recoverable, and not existential. You can learn them as you go. Your outages will be frustrating, but they won’t demand a dedicated handler on payroll. &lt;strong&gt;FoundationDB&lt;&#x2F;strong&gt; is a good example: it’s not magic, but its operational surface area is small enough to fit in a single human brain.&lt;&#x2F;p&gt;
-&lt;p&gt;For contrast, I’ve also spent years with the other kind: &lt;strong&gt;HBase&lt;&#x2F;strong&gt; clusters spread over 250+ nodes, &lt;strong&gt;Ceph&lt;&#x2F;strong&gt;, &lt;strong&gt;Kafka&lt;&#x2F;strong&gt; and &lt;strong&gt;ZooKeeper&lt;&#x2F;strong&gt; in various configurations, &lt;strong&gt;Pulsar&lt;&#x2F;strong&gt;, &lt;strong&gt;Warp10&lt;&#x2F;strong&gt;, &lt;strong&gt;etcd&lt;&#x2F;strong&gt;, &lt;strong&gt;Kubernetes&lt;&#x2F;strong&gt;, &lt;strong&gt;Flink&lt;&#x2F;strong&gt;, and &lt;strong&gt;RabbitMQ&lt;&#x2F;strong&gt;, each with its own set of operational “adventures.”&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;identifying-operated-systems&quot;&gt;Identifying Operated Systems&lt;a class=&quot;zola-anchor&quot; href=&quot;#identifying-operated-systems&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;&#x2F;a&gt;
-&lt;&#x2F;h2&gt;
-&lt;p&gt;Some systems live in both worlds depending on how you use them. &lt;strong&gt;PostgreSQL&lt;&#x2F;strong&gt; in standalone mode is usually shipped: it’s simple to run, predictable, and rarely causes surprises. But under certain conditions, like fighting vacuum performance at scale or running it in HA mode under sustained heavy load, it shifts into operated territory. The difference isn’t in the codebase, but in the demands your use case puts on it.&lt;&#x2F;p&gt;
-&lt;p&gt;A quick way to tell which camp your system belongs to is the &lt;strong&gt;Bash Script Test&lt;&#x2F;strong&gt;: ask how many bash scripts or home-grown tools are required to survive an on-call shift. If the answer includes a collection of automation to clean up data, shuffle it between nodes, or probe the cluster’s health, you’re probably in operated territory. I’ve been there: running &lt;code&gt;hbck&lt;&#x2F;code&gt; and manually moving regions in &lt;strong&gt;HBase&lt;&#x2F;strong&gt;, shuffling partitions around in &lt;strong&gt;Kafka&lt;&#x2F;strong&gt; to balance load, or triggering repairs in &lt;strong&gt;Ceph&lt;&#x2F;strong&gt; after failed scrub errors. Many distributed systems quietly rely on these manual interventions, often run weekly, to stay healthy, and that’s an operational cost you can’t ignore.&lt;&#x2F;p&gt;
-&lt;p&gt;By contrast, we have &lt;strong&gt;no&lt;&#x2F;strong&gt; such scripts for &lt;strong&gt;FoundationDB&lt;&#x2F;strong&gt;, and that’s exactly why it feels shipped.&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;the-strategic-cost-of-operations&quot;&gt;The Strategic Cost of Operations&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-strategic-cost-of-operations&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;&#x2F;a&gt;
-&lt;&#x2F;h2&gt;
-&lt;p&gt;Each operated system consumes a slice of your team’s focus. Add too many, and you’ll spend more time keeping the lights on than moving forward. The more you can choose robust, low-maintenance software, the more space you keep for actually building new things.&lt;&#x2F;p&gt;
-&lt;p&gt;I’m not a fan of Kubernetes from an operational perspective. But it does something important for end users: it gives them a standard way to write software that reacts to the state of the infrastructure through &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;kubernetes.io&#x2F;docs&#x2F;concepts&#x2F;extend-kubernetes&#x2F;operator&#x2F;&quot;&gt;Operators&lt;&#x2F;a&gt;. Operators turn that into continuous automation, with a reconciliation loop that keeps drifting systems aligned with the desired state. It’s a way to bake SRE knowledge into code, so even complex systems can be run and handed over without months of hand-holding.&lt;&#x2F;p&gt;
-&lt;p&gt;The stakes are only going to get higher as LLMs become a common tool for software engineers. We’ll inevitably build more advanced and complex systems, but that complexity doesn’t disappear; it gets pushed to the people on call. LLMs are good at fixing failures that are reproducible and deterministic, because they can alter the system freely, but most on-call incidents aren’t like that. The only way to keep operational load sustainable is to change how we design and test: building for robustness from the start, and using techniques like &lt;a href=&quot;https:&#x2F;&#x2F;pierrezemb.fr&#x2F;posts&#x2F;simulation-driven-development&#x2F;&quot;&gt;simulation-driven development&lt;&#x2F;a&gt; to expose failure modes before they reach production.&lt;&#x2F;p&gt;
-&lt;p&gt;If you can, choose the system you can deploy and leave alone, not the complex machine that demands your weekends.&lt;&#x2F;p&gt;
-&lt;hr &#x2F;&gt;
-&lt;p&gt;Feel free to reach out with any questions or to share your experiences with shipped&#x2F;operated software. You can find me on &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;twitter.com&#x2F;PierreZ&quot;&gt;Twitter&lt;&#x2F;a&gt;, &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;bsky.app&#x2F;profile&#x2F;pierrezemb.fr&quot;&gt;Bluesky&lt;&#x2F;a&gt; or through my &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;pierrezemb.fr&quot;&gt;website&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
 </content>
         
     </entry>
